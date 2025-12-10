@@ -17,7 +17,7 @@
         .contact-icon {
             font-size: 2.8rem;
             margin-bottom: 10px;
-            color: #0d6efd;
+            color: #D34E4E;
         }
     </style>
 

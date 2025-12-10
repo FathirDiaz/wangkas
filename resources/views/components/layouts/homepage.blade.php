@@ -67,45 +67,95 @@
             margin-bottom: 15px;
         }
 
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 240px;
+            height: 100vh;
+            background: #D34E4E; /* warna bg-primary */
+            padding-top: 20px;
+            color: white;
+            z-index: 1000;
+        }
+
+        .sidebar .nav-link {
+            color: #e8e8e8;
+            font-size: 1.05rem;
+            padding: 10px 20px;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .sidebar-brand {
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 0 20px;
+            display: block;
+            margin-bottom: 20px;
+            color: white !important; /* ← PERBAIKAN */
+        }
+
+
+        .content {
+            margin-left: 240px; /* agar tidak ketutup sidebar */
+        }
+
+
+        .btn-primary {
+            background-color: #D34E4E !important;
+            border-color: #D34E4E !important;
+        }
+
+        .btn-primary:hover {
+            background-color: #b84343 !important; /* versi sedikit lebih gelap saat hover */
+            border-color: #b84343 !important;
+        }
+
+        .bg-primary {
+            background-color: #CE7E5A !important;
+        }
+
+
     </style>
 </head>
 
 <body>
 
-    {{-- NAVBAR --}}
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="/">SMA Negeri 9</a>
+{{-- SIDEBAR --}}
+<div class="sidebar">
+    <a class="sidebar-brand" href="/">SMA Negeri 9</a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+    <nav class="nav flex-column">
+        <a class="nav-link {{ request()->is('/') ? 'active' : '' }}" href="/">Beranda</a>
+        <a class="nav-link {{ request()->is('biodata') ? 'active' : '' }}" href="/biodata">Biodata</a>
+        <a class="nav-link {{ request()->is('sejarah') ? 'active' : '' }}" href="/sejarah">Sejarah</a>
+        <a class="nav-link {{ request()->is('contact') ? 'active' : '' }}" href="/contact">Kontak</a>
 
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link" href="/">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/biodata">Biodata</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/sejarah">Sejarah</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/contact">Kontak</a></li>
-                </ul>
+        <hr class="bg-light mx-3">
 
-                <a href="/login" class="btn btn-light btn-sm">Login</a>
-            </div>
-        </div>
+        <a href="/login" class="btn btn-light btn-sm mx-3">Login</a>
     </nav>
+</div>
+
 
     {{-- HERO --}}
-    <section class="hero">
+    <section class="hero content">
         <img src="{{ asset('logo-sekolah.png') }}" class="hero-logo" alt="Logo Sekolah">
         <div class="typing">Selamat Datang di Website Resmi SMA Negeri 9 Kota Bogor</div>
     </section>
 
     {{-- KONTEN --}}
-    <main class="bg-transparent mt-n5">
+    <main class="bg-transparent mt-n5 content">
         {{ $slot }}
     </main>
 
-    <footer class="bg-primary text-light text-center py-3 mt-5">
+    <footer class="bg-primary text-light text-center py-3 mt-5 content">
         <small>© {{ date('Y') }} SMA Negeri 9 Kota Bogor — Semua Hak Dilindungi</small>
     </footer>
 
